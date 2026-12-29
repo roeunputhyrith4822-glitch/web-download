@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RITH GAME DOWNLOAD - Discover and play games.">
+  <title>RITH GAME DOWNLOAD</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home">RITH<span>GAME</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#games">Games</a>
+    </nav>
+    <button class="admin-btn" id="adminOpen" type="button">ADMIN PANEL</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="tag">WELCOME TO RITH GAMING</span>
+        <h1>DISCOVER &amp; PLAY<br><span>YOUR NEXT GAME</span></h1>
+        <p>Find browser games and game downloads in one place.</p>
+        <a class="main-btn" href="#games">EXPLORE GAMES ↓</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="stats" aria-label="Website statistics">
+        <div><strong id="gameCount">0</strong><span>PUBLISHED GAMES</span></div>
+        <div><strong id="playCount">0</strong><span>RECORDED PLAYS</span></div>
+        <div><strong id="downloadCount">0</strong><span>DOWNLOAD CLICKS</span></div>
+      </section>
+
+      <section id="categories">
+        <div class="section-heading">
+          <div><span class="tag">BROWSE LIBRARY</span><h2>GAME CATEGORIES</h2></div>
+        </div>
+        <div class="category-list">
+          <button class="category active" data-category="All" type="button">ALL GAMES</button>
+          <button class="category" data-category="Web" type="button">WEB GAMES</button>
+          <button class="category" data-category="Android" type="button">ANDROID</button>
+          <button class="category" data-category="PC" type="button">PC GAMES</button>
+          <button class="category" data-category="Action" type="button">ACTION</button>
+          <button class="category" data-category="Adventure" type="button">ADVENTURE</button>
+          <button class="category" data-category="Racing" type="button">RACING</button>
+          <button class="category" data-category="Puzzle" type="button">PUZZLE</button>
+        </div>
+      </section>
+
+      <section id="games">
+        <div class="section-heading games-heading">
+          <div><span class="tag">GAME COLLECTION</span><h2>POPULAR GAMES</h2></div>
+          <input id="searchInput" class="search" type="search" placeholder="Search games..." aria-label="Search games">
+        </div>
+        <div id="gameList" class="game-grid"></div>
+        <p id="emptyMessage" class="empty" hidden>No games found. Try another search.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <h2>RITH<span>GAME</span></h2>
+    <p>© <span id="year"></span> RITH GAME DOWNLOAD. All Rights Reserved.</p>
+    <p>Only share games and files you own or are authorized to distribute.</p>
+  </footer>
+
+  <!-- Admin login -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-box small-modal">
+      <button class="close" data-close="loginModal" type="button" aria-label="Close">×</button>
+      <span class="tag">ADMIN ACCESS</span>
+      <h2>ADMIN LOGIN</h2>
+      <form id="loginForm">
+        <label for="adminUser">Username</label>
+        <input id="adminUser" autocomplete="username" placeholder="Username" required>
+        <label for="adminPass">Password</label>
+        <input id="adminPass" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button class="main-btn full" type="submit">LOGIN</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+      <p class="hint">Demo credentials are listed in README.txt. Change them before testing; this demo login is not secure for a public website.</p>
+    </div>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-box dashboard">
+      <button class="close" data-close="adminModal" type="button" aria-label="Close">×</button>
+      <span class="tag">MANAGEMENT SYSTEM</span>
+      <h2>ADMIN DASHBOARD</h2>
+      <div class="admin-top">
+        <span>Total games: <b id="adminCount">0</b></span>
+        <button class="logout-btn" id="logoutBtn" type="button">LOGOUT</button>
+      </div>
+
+      <h3 id="formTitle">ADD NEW GAME</h3>
+      <form id="gameForm">
+        <input type="hidden" id="editId">
+
+        <label for="gameName">Game name *</label>
+        <input id="gameName" maxlength="80" placeholder="e.g. Sunset Blocks 8×8" required>
+
+        <label for="gameImage">Game cover image URL</label>
+        <input id="gameImage" type="url" placeholder="https://example.com/cover.jpg">
+
+        <label for="gameImageFile">Or upload a cover image (max 1 MB)</label>
+        <input id="gameImageFile" type="file" accept="image/*">
+
+        <label for="gamePlatform">Platform</label>
+        <select id="gamePlatform">
+          <option>Web</option><option>Android</option><option>PC</option>
+        </select>
+
+        <label for="gameCategory">Category</label>
+        <select id="gameCategory">
+          <option>Action</option><option>Adventure</option><option>Racing</option>
+          <option>Puzzle</option><option>Simulation</option><option>Strategy</option><option>Other</option>
+        </select>
+
+        <label for="gameVersion">Version</label>
+        <input id="gameVersion" maxlength="30" placeholder="1.0.0">
+
+        <label for="gameSize">File size</label>
+        <input id="gameSize" maxlength="30" placeholder="e.g. 500 MB / Web">
+
+        <label for="gameDescription">Description</label>
+        <textarea id="gameDescription" maxlength="300" placeholder="Short game description..."></textarea>
+
+        <label for="gamePlayUrl">Play game URL (GitHub Pages / web game)</label>
+        <input id="gamePlayUrl" type="url" placeholder="https://username.github.io/game/">
+
+        <label for="gameDownload">Download URL (APK / ZIP / EXE)</label>
+        <input id="gameDownload" type="url" placeholder="https://example.com/game.apk">
+
+        <label for="gameStatus">Publishing status</label>
+        <select id="gameStatus"><option value="Published">Published</option><option value="Draft">Draft</option></select>
+
+        <button class="main-btn full" id="saveGameBtn" type="submit">ADD GAME</button>
+        <button class="cancel-btn full" id="cancelEdit" type="button" hidden>CANCEL EDIT</button>
+      </form>
+
+      <h3>MANAGE GAMES</h3>
+      <div id="adminGameList" class="admin-game-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
